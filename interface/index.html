@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Registre · Assistant de procédures</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Registre, accueil"><span class="mark" aria-hidden="true">R</span><span>Registre<small>Assistant de procédures</small></span></a>
+      <nav aria-label="Navigation principale">
+        <button type="button" class="nav-link" data-view="assistant" aria-current="page">Assistant</button>
+        <button type="button" class="nav-link" data-view="versions">Versions et imports</button>
+        <button type="button" class="nav-link" data-view="evaluation">Évaluation</button>
+      </nav>
+      <div class="environment"><span></span> Banque fictive · Démo locale</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-assistant">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">BASE DOCUMENTAIRE</div>
+          <h1>Interroger les procédures</h1>
+          <p>Retrouvez le passage applicable à une demande et sa version à la date choisie.</p>
+        </div>
+        <div class="mode-tag"><span></span> Réponses extractives</div>
+      </div>
+
+      <div class="workspace">
+        <div class="main-column">
+          <section class="panel ask">
+            <form id="question-form">
+              <label for="question">Votre question</label>
+              <div class="input-row">
+                <input id="question" name="question" type="text" maxlength="360" placeholder="Ex. Quels documents faut-il pour modifier mon adresse ?" required>
+                <button class="button primary" id="ask-button" type="submit">Rechercher <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+            <div class="examples" aria-label="Questions d’exemple">
+              <span>Essayer</span>
+              <button type="button" data-example="Quels documents faut-il pour modifier mon adresse ?">Changement d’adresse</button>
+              <button type="button" data-example="Combien de temps faut-il pour un changement d’adresse ?">Délai de traitement</button>
+              <button type="button" data-example="Quels sont les frais pour modifier mon adresse ?">Frais non documentés</button>
+            </div>
+          </section>
+
+          <section class="panel response" id="response" aria-live="polite">
+            <div class="response-header"><div><div class="eyebrow">RÉSULTAT DE LA RECHERCHE</div><h2>Passage applicable</h2></div></div>
+            <p class="placeholder">Posez une question pour afficher la procédure et le passage retenu.</p>
+          </section>
+        </div>
+
+        <aside class="side-column" aria-label="Contexte documentaire">
+          <section class="panel context">
+            <h2>Contexte de recherche</h2>
+            <label for="scope">Périmètre</label>
+            <select id="scope" form="question-form"><option value="RESEAU">Réseau</option></select>
+            <label for="arrete">Date de consultation</label>
+            <input id="arrete" form="question-form" type="date" value="2026-12-01" required>
+            <p>La recherche retient la version validée applicable dans le périmètre sélectionné.</p>
+          </section>
+          <section class="panel catalogue">
+            <h2>Corpus chargé</h2>
+            <dl>
+              <div><dt>Procédures distinctes</dt><dd data-stat="documents">—</dd></div>
+              <div><dt>Passages indexés</dt><dd data-stat="passages">—</dd></div>
+              <div><dt>Périmètres</dt><dd data-stat="perimetres">—</dd></div>
+            </dl>
+            <button type="button" class="text-button" data-view="versions">Consulter les imports <span aria-hidden="true">→</span></button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-versions" hidden>
+      <div class="page-head">
+        <div><div class="eyebrow">CATALOGUE</div><h1>Versions et imports</h1>
+          <p>Publiez une nouvelle édition et vérifiez la procédure retenue à la date d’effet.</p></div>
+      </div>
+      <div class="workspace versions-layout">
+        <div class="main-column">
+          <section class="panel padded">
+            <div class="section-top"><div><div class="eyebrow">PR-ADR-RESEAU</div><h2>Mise à jour de l’adresse</h2></div><span class="pill green" id="edition-active">Chargement…</span></div>
+            <div id="version-text" class="version-text"></div>
+            <button type="button" class="text-button" id="retour-question">Vérifier dans l’assistant <span aria-hidden="true">→</span></button>
+          </section>
+          <section class="panel padded">
+            <h2>Journal des imports</h2>
+            <div class="table-wrap">
+              <table><thead><tr><th>Lot</th><th>Versions ajoutées</th><th>Passages ajoutés</th><th>Versions ignorées</th></tr></thead><tbody id="imports"></tbody></table>
+            </div>
+          </section>
+        </div>
+        <aside class="panel padded import-panel">
+          <h2>Lot de démonstration</h2>
+          <p><strong>adresse-v3.jsonl</strong> publie une nouvelle version validée le 1er décembre 2026.</p>
+          <button type="button" class="button primary wide" id="import-button">Charger le lot v3</button>
+          <p class="small" id="import-result" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-evaluation" hidden>
+      <div class="page-head">
+        <div><div class="eyebrow">QUALITÉ DOCUMENTAIRE</div><h1>Évaluation de l’assistant</h1>
+          <p>Contrôles reproductibles sur une base neuve et le corpus fourni.</p></div>
+        <span class="pill green" id="evaluation-total">Chargement…</span>
+      </div>
+      <div class="score-grid" id="evaluation-cards"></div>
+      <section class="panel padded evaluation-panel">
+        <div class="section-top"><h2>Détail des contrôles</h2><label class="sr-only" for="categorie">Catégorie</label>
+          <select id="categorie"><option value="">Tous les contrôles</option></select></div>
+        <div class="table-wrap evaluation-table">
+          <table><thead><tr><th>Scénario</th><th>Résultat observé</th><th>Contrôle</th></tr></thead><tbody id="evaluation-lignes"></tbody></table>
+        </div>
+      </section>
+    </section>
+    <footer>Projet de candidature Data &amp; IA · Audensiel Grand Est</footer>
+  </main>
+</body>
+</html>

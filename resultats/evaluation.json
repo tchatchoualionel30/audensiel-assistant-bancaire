@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-30",
+  "date_demo": "2026-12-01",
+  "initial": {
+    "versions": 1934,
+    "documents": 1932,
+    "perimetres": 161,
+    "passages": 11604
+  },
+  "apres": {
+    "versions": 1935,
+    "documents": 1932,
+    "perimetres": 161,
+    "passages": 11610
+  },
+  "chargement_initial": {
+    "fichier": "initial.jsonl",
+    "ajoutees": 1934,
+    "passages": 11604,
+    "ignorees": 0
+  },
+  "mise_a_jour": {
+    "fichier": "adresse-v3.jsonl",
+    "ajoutees": 1,
+    "passages": 6,
+    "ignorees": 0
+  },
+  "rejeu": {
+    "fichier": "adresse-v3.jsonl",
+    "ajoutees": 0,
+    "passages": 0,
+    "ignorees": 1
+  },
+  "total": 27,
+  "reussis": 27,
+  "cas": [
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quels documents faut-il pour modifier mon adresse ?",
+      "ok": true,
+      "observe": "PR-ADR-RESEAU v2"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Combien de temps faut-il pour un changement d’adresse ?",
+      "ok": true,
+      "observe": "PR-ADR-RESEAU v2"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Où déposer ma demande de changement d’adresse ?",
+      "ok": true,
+      "observe": "PR-ADR-RESEAU v2"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quels documents et quel délai pour modifier mon adresse ?",
+      "ok": true,
+      "observe": "PR-ADR-RESEAU v2 + PR-ADR-RESEAU v2"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quels papiers pour le remplacement de carte détériorée ?",
+      "ok": true,
+      "observe": "PR-CAR-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Que fournir si ma pièce d’identité expirée doit être remplacée ?",
+      "ok": true,
+      "observe": "PR-IDE-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quel délai pour obtenir un relevé de compte ?",
+      "ok": true,
+      "observe": "PR-REL-EST-03 v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quels documents pour modifier le téléphone ?",
+      "ok": true,
+      "observe": "PR-TEL-NORD-07 v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quelles pièces pour une procuration ?",
+      "ok": true,
+      "observe": "PR-PRO-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quelles pièces pour un relevé d’identité bancaire ?",
+      "ok": true,
+      "observe": "PR-RIB-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Comment suivre ma réclamation ?",
+      "ok": true,
+      "observe": "PR-REC-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quels documents fournir quand mon espace client bloqué ?",
+      "ok": true,
+      "observe": "PR-ACC-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quoi vérifier avant validation de la clôture de compte ?",
+      "ok": true,
+      "observe": "PR-CLO-RESEAU v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Où transmettre ma demande d’attestation bancaire ?",
+      "ok": true,
+      "observe": "PR-ATT-SUD-11 v1"
+    },
+    {
+      "categorie": "Réponses sourcées",
+      "nom": "Quelles informations et quels documents pour les alertes carte ?",
+      "ok": true,
+      "observe": "PR-ALT-RESEAU v1"
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quels sont les frais pour modifier mon adresse ?",
+      "ok": true,
+      "observe": "La précision demandée n’est pas documentée dans ce corpus."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quel est le taux du livret premium ?",
+      "ok": true,
+      "observe": "La précision demandée n’est pas documentée dans ce corpus."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quels papiers pour ouvrir un coffre-fort ?",
+      "ok": true,
+      "observe": "La précision demandée n’est pas documentée dans ce corpus."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quels papiers faut-il ?",
+      "ok": true,
+      "observe": "Aucune procédure correspondante n’a été identifiée dans le corpus."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quel délai pour une procuration et un changement d’adresse ?",
+      "ok": true,
+      "observe": "Plusieurs procédures correspondent. Précisez le sujet de la demande."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quels documents faut-il pour modifier mon adresse ?",
+      "ok": true,
+      "observe": "Aucun passage applicable ne couvre la question pour ce périmètre et cette date."
+    },
+    {
+      "categorie": "Abstention",
+      "nom": "Quel est le délai en jours calendaires pour un changement d’adresse ?",
+      "ok": true,
+      "observe": "La précision demandée n’est pas documentée dans ce corpus."
+    },
+    {
+      "categorie": "Versions et imports",
+      "nom": "La v3 validée remplace la v2 et le brouillon reste écarté",
+      "ok": true,
+      "observe": "v2 → v3 · 6 passages ajoutés"
+    },
+    {
+      "categorie": "Versions et imports",
+      "nom": "La consultation au 30/11 conserve la version applicable à cette date",
+      "ok": true,
+      "observe": "v2 au 30/11"
+    },
+    {
+      "categorie": "Versions et imports",
+      "nom": "La procédure historique à son ancienne date cite la v1",
+      "ok": true,
+      "observe": "v1 au 15/01"
+    },
+    {
+      "categorie": "Versions et imports",
+      "nom": "Rejouer le lot conserve les volumes et la citation",
+      "ok": true,
+      "observe": "0 ajout · 1 ignorée"
+    },
+    {
+      "categorie": "Versions et imports",
+      "nom": "Un conflit de version annule tout le lot",
+      "ok": true,
+      "observe": "Lot conflictuel rejeté"
+    }
+  ]
+}
